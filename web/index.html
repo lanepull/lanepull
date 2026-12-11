@@ -89,6 +89,12 @@
           </a>
         </div>
       </div>
+      <nav class="mobile-quick-nav" aria-label="Mobile quick navigation">
+        <a href="#lightweight">Footprint</a>
+        <a href="#compare">Compare</a>
+        <a href="#download">Download</a>
+        <a href="#faq">FAQ</a>
+      </nav>
     </header>
 
     <main>
@@ -132,11 +138,11 @@
 
           <div class="hero-meta">
             <span>MIT licensed</span>
-            <span>·</span>
+            <span class="meta-dot" aria-hidden="true">·</span>
             <span>No ads or trial nags</span>
-            <span>·</span>
+            <span class="meta-dot" aria-hidden="true">·</span>
             <span>~0% idle CPU</span>
-            <span>·</span>
+            <span class="meta-dot" aria-hidden="true">·</span>
             <span>Chrome, Edge &amp; Brave companion</span>
           </div>
 
@@ -445,51 +451,51 @@
               <tbody>
                 <tr>
                   <td>Cost &amp; Licensing</td>
-                  <td class="col-lp"><span class="badge-free">FREE · MIT LICENSE</span></td>
-                  <td>Often paid ($25+) or trial-limited</td>
-                  <td>Free</td>
+                  <td class="col-lp" data-label="Lanepull"><span class="badge-free">FREE · MIT LICENSE</span></td>
+                  <td data-label="Other Managers">Often paid ($25+) or trial-limited</td>
+                  <td data-label="Browser Default">Free</td>
                 </tr>
                 <tr>
                   <td>Idle Memory (Win 11)</td>
-                  <td class="col-lp">~0.6 MB open · ~0.5 MB in tray</td>
-                  <td>Typically 3 – 25 MB</td>
-                  <td>Shares browser memory</td>
+                  <td class="col-lp" data-label="Lanepull">~0.6 MB open · ~0.5 MB in tray</td>
+                  <td data-label="Other Managers">Typically 3 – 25 MB</td>
+                  <td data-label="Browser Default">Shares browser memory</td>
                 </tr>
                 <tr>
                   <td>Multi-Connection Speed</td>
-                  <td class="col-lp">Up to 32 lanes (when server allows ranges)</td>
-                  <td>Multi-connection, varies by app</td>
-                  <td>Single connection</td>
+                  <td class="col-lp" data-label="Lanepull">Up to 32 lanes (when server allows ranges)</td>
+                  <td data-label="Other Managers">Multi-connection, varies by app</td>
+                  <td data-label="Browser Default">Single connection</td>
                 </tr>
                 <tr>
                   <td>Finalizing Large Files</td>
-                  <td class="col-lp">Direct offset writes (no merge pause)</td>
-                  <td>Often rebuilds temp chunks at 99%</td>
-                  <td>Direct write</td>
+                  <td class="col-lp" data-label="Lanepull">Direct offset writes (no merge pause)</td>
+                  <td data-label="Other Managers">Often rebuilds temp chunks at 99%</td>
+                  <td data-label="Browser Default">Direct write</td>
                 </tr>
                 <tr>
                   <td>Expired Download Links</td>
-                  <td class="col-lp">Swap URL &amp; keep existing progress</td>
-                  <td>Varies by app</td>
-                  <td>Usually restarts from 0%</td>
+                  <td class="col-lp" data-label="Lanepull">Swap URL &amp; keep existing progress</td>
+                  <td data-label="Other Managers">Varies by app</td>
+                  <td data-label="Browser Default">Usually restarts from 0%</td>
                 </tr>
                 <tr>
                   <td>Per-File Speed Limits</td>
-                  <td class="col-lp">Cap individual files or global speed</td>
-                  <td>Usually global limit only</td>
-                  <td>Not built in</td>
+                  <td class="col-lp" data-label="Lanepull">Cap individual files or global speed</td>
+                  <td data-label="Other Managers">Usually global limit only</td>
+                  <td data-label="Browser Default">Not built in</td>
                 </tr>
                 <tr>
                   <td>Interface &amp; Size</td>
-                  <td class="col-lp">Compact Dark &amp; Light UI · 3.9 MB file</td>
-                  <td>Often dated dialogs or ad banners</td>
-                  <td>Basic download bar</td>
+                  <td class="col-lp" data-label="Lanepull">Compact Dark &amp; Light UI · 3.9 MB file</td>
+                  <td data-label="Other Managers">Often dated dialogs or ad banners</td>
+                  <td data-label="Browser Default">Basic download bar</td>
                 </tr>
                 <tr>
                   <td>Current Trade-off</td>
-                  <td class="col-lp">Unsigned binary (Windows SmartScreen prompt on first run)</td>
-                  <td>Signed commercial installers</td>
-                  <td>Built into browser</td>
+                  <td class="col-lp" data-label="Lanepull">Unsigned binary (Windows SmartScreen prompt on first run)</td>
+                  <td data-label="Other Managers">Signed commercial installers</td>
+                  <td data-label="Browser Default">Built into browser</td>
                 </tr>
               </tbody>
             </table>
