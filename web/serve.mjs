@@ -8,7 +8,7 @@ const rootReal = fs.realpathSync(__dirname);
 const rootPrefix = (rootReal.endsWith(path.sep) ? rootReal : rootReal + path.sep).toLowerCase();
 
 const stagedExe = path.join(__dirname, 'downloads', 'lanepull.exe');
-const releaseExe = path.resolve(__dirname, '..', 'desktop-rs', 'target', 'release', 'lanepull.exe');
+const releaseExe = path.resolve(__dirname, '..', 'target', 'release', 'lanepull.exe');
 const PORT = Number(process.env.PORT || 4173);
 
 const STATIC_ALLOWLIST = new Map([

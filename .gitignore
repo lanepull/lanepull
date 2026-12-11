@@ -1,33 +1,24 @@
-# Rust
-/engine/target
-/engine/Cargo.lock
-/desktop-rs/target
-/desktop-rs/Cargo.lock
+# Rust workspace build artifacts
+/target/
+**/target/
 **/*.rs.bk
 
-# Node / Electron
+# Node / legacy local files (excluded from clean public Lanepull repo)
 node_modules/
 **/node_modules/
-/desktop/dist/
-/desktop/dist-electron/
-/desktop/release/
-/desktop/out/
-/desktop/resources/bin/
-
-# Legacy local-only files (excluded from clean public Lanepull repo)
 /desktop/
 /package.json
 /install-dmanager.ps1
 /start-dmanager.ps1
 /start-dmanager-rust.ps1
 
-# Runtime / DB / Logs / Staged Binaries
+# Runtime / DB / Logs / Staged binaries
 *.db
 *.db-wal
 *.db-shm
 *.dm.part
 *.lp.part
-/website/downloads/*.exe
+/web/downloads/*.exe
 /dist/
 *.log
 .DS_Store

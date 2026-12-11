@@ -6,13 +6,14 @@
 
 $ErrorActionPreference = "Stop"
 
-$repoRoot = Split-Path -Parent $MyInvocation.MyCommand.Path
-$srcExe = Join-Path $repoRoot "desktop-rs\target\release\lanepull.exe"
-$srcExt = Join-Path $repoRoot "extension"
+$scriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path
+$repoRoot = (Resolve-Path (Join-Path $scriptDir "..\..")).Path
+$srcExe = Join-Path $repoRoot "target\release\lanepull.exe"
+$srcExt = Join-Path $repoRoot "extensions\chromium"
 $iconDir = Join-Path $srcExt "icons"
 
 if (-not (Test-Path $srcExe)) {
-    throw "Release binary not found at $srcExe. Run 'cargo build --release' in desktop-rs first."
+    throw "Release binary not found at $srcExe. Run 'cargo build --release -p lanepull-desktop' from the repo root first."
 }
 
 $installDir = Join-Path $env:LOCALAPPDATA "Programs\Lanepull"

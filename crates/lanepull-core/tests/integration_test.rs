@@ -7,9 +7,9 @@ use axum::{
     Router,
 };
 use bytes::Bytes;
-use dmanager_engine::db::Database;
-use dmanager_engine::manager::DownloadManager;
-use dmanager_engine::models::{
+use lanepull_core::db::Database;
+use lanepull_core::manager::DownloadManager;
+use lanepull_core::models::{
     CaptureOutcome, CaptureRequest, ConfirmCaptureRequest, CreateDownloadRequest, DownloadStatus,
     RefreshUrlRequest, WsEvent,
 };
@@ -575,7 +575,7 @@ async fn test_security_guards_reject_unc_paths_and_strip_dangerous_headers() {
     bad_headers.insert("X-Injected".to_string(), "ok\r\nX-Evil: 1".to_string());
     bad_headers.insert("X-Safe-Header".to_string(), "allowed-value".to_string());
 
-    let built = dmanager_engine::probe::build_request_headers(&bad_headers, None, None, None);
+    let built = lanepull_core::probe::build_request_headers(&bad_headers, None, None, None);
     assert!(built.get("host").is_none());
     assert!(built.get("transfer-encoding").is_none());
     assert!(built.get("range").is_none());
@@ -588,44 +588,44 @@ async fn test_security_guards_reject_unc_paths_and_strip_dangerous_headers() {
     // 3. Windows DPAPI encryption-at-rest for session cookies & headers
     let mut secret_headers = HashMap::new();
     secret_headers.insert("Cookie".to_string(), "session=super_secret_token_123".to_string());
-    let encrypted = dmanager_engine::security::protect_headers_map(&secret_headers);
+    let encrypted = lanepull_core::security::protect_headers_map(&secret_headers);
     #[cfg(windows)]
     {
         assert!(encrypted.starts_with("dpapi:v1:"));
         assert!(!encrypted.contains("super_secret_token_123"));
     }
-    let decrypted = dmanager_engine::security::unprotect_headers_map(&encrypted);
+    let decrypted = lanepull_core::security::unprotect_headers_map(&encrypted);
     assert_eq!(
         decrypted.get("Cookie").map(|s| s.as_str()),
         Some("session=super_secret_token_123")
     );
 
     // 4. Capture SSRF guard blocks loopback, RFC1918, IPv6-mapped IPv4, & cloud metadata endpoints
-    assert!(dmanager_engine::security::validate_capture_url("http://127.0.0.1:17654/api/stats").is_err());
-    assert!(dmanager_engine::security::validate_capture_url("http://127.0.0.2/secret").is_err());
-    assert!(dmanager_engine::security::validate_capture_url("http://[::ffff:127.0.0.1]:17654/").is_err());
-    assert!(dmanager_engine::security::validate_capture_url("http://169.254.169.254/latest/meta-data").is_err());
-    assert!(dmanager_engine::security::validate_capture_url("http://[fd00:ec2::254]/latest/meta-data").is_err());
-    assert!(dmanager_engine::security::validate_capture_url("http://10.0.0.1/admin").is_err());
-    assert!(dmanager_engine::security::validate_capture_url("http://localhost./api").is_err());
-    assert!(dmanager_engine::security::validate_capture_url("https://example.com/file.zip").is_ok());
+    assert!(lanepull_core::security::validate_capture_url("http://127.0.0.1:17654/api/stats").is_err());
+    assert!(lanepull_core::security::validate_capture_url("http://127.0.0.2/secret").is_err());
+    assert!(lanepull_core::security::validate_capture_url("http://[::ffff:127.0.0.1]:17654/").is_err());
+    assert!(lanepull_core::security::validate_capture_url("http://169.254.169.254/latest/meta-data").is_err());
+    assert!(lanepull_core::security::validate_capture_url("http://[fd00:ec2::254]/latest/meta-data").is_err());
+    assert!(lanepull_core::security::validate_capture_url("http://10.0.0.1/admin").is_err());
+    assert!(lanepull_core::security::validate_capture_url("http://localhost./api").is_err());
+    assert!(lanepull_core::security::validate_capture_url("https://example.com/file.zip").is_ok());
 
     // 4b. Hardened filename & local dir sanitization (UTF-8 boundary, CON .txt, mixed-slash UNC, ADS)
-    assert_eq!(dmanager_engine::probe::sanitize_filename("CON .txt"), "_CON .txt");
-    assert_eq!(dmanager_engine::probe::sanitize_filename("file. ."), "file");
+    assert_eq!(lanepull_core::probe::sanitize_filename("CON .txt"), "_CON .txt");
+    assert_eq!(lanepull_core::probe::sanitize_filename("file. ."), "file");
     let long_utf8 = "日本語ファイル名🚀".repeat(30);
-    let sanitized_utf8 = dmanager_engine::probe::sanitize_filename(&long_utf8);
+    let sanitized_utf8 = lanepull_core::probe::sanitize_filename(&long_utf8);
     assert!(sanitized_utf8.len() <= 200);
-    assert!(dmanager_engine::probe::validate_local_dir(std::path::Path::new(r"\/evil\share")).is_err());
-    assert!(dmanager_engine::probe::validate_local_dir(std::path::Path::new(r"C:\tmp\..\Windows")).is_err());
-    assert!(dmanager_engine::probe::validate_local_dir(std::path::Path::new(r"C:\tmp\dir:ads")).is_err());
+    assert!(lanepull_core::probe::validate_local_dir(std::path::Path::new(r"\/evil\share")).is_err());
+    assert!(lanepull_core::probe::validate_local_dir(std::path::Path::new(r"C:\tmp\..\Windows")).is_err());
+    assert!(lanepull_core::probe::validate_local_dir(std::path::Path::new(r"C:\tmp\dir:ads")).is_err());
 
     // 5. Mark-of-the-Web (Zone.Identifier) ADS stamping strips query secrets
     #[cfg(windows)]
     {
         let sample = tmp.path().join("downloaded.bin");
         std::fs::write(&sample, b"hello").unwrap();
-        dmanager_engine::security::apply_mark_of_the_web(
+        lanepull_core::security::apply_mark_of_the_web(
             &sample,
             "https://cdn.example.com/app.exe?sig=TOP_SECRET_TOKEN",
             Some("https://site.example.com/dl?auth=PRIVATE"),

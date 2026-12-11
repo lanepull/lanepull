@@ -1,8 +1,8 @@
 use clap::Parser;
-use dmanager_engine::config::EngineConfig;
-use dmanager_engine::db::Database;
-use dmanager_engine::manager::DownloadManager;
-use dmanager_engine::server::{build_router, AppState};
+use lanepull_core::config::EngineConfig;
+use lanepull_core::db::Database;
+use lanepull_core::manager::DownloadManager;
+use lanepull_core::server::{build_router, AppState};
 use std::net::SocketAddr;
 use std::path::PathBuf;
 use tokio::net::TcpListener;
@@ -35,7 +35,7 @@ struct Cli {
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     // Enable strict Windows kernel exploit mitigations (DEP, High-Entropy ASLR, NoRemoteImages)
-    dmanager_engine::security::apply_process_mitigations();
+    lanepull_core::security::apply_process_mitigations();
 
     // Slim 2-thread async runtime (saturates multi-Gbps I/O with minimal memory footprint)
     let rt = tokio::runtime::Builder::new_multi_thread()

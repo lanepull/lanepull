@@ -1,4 +1,4 @@
-use dmanager_engine::models::{DownloadKind, DownloadStatus, DownloadTask};
+use lanepull_core::models::{DownloadKind, DownloadStatus, DownloadTask};
 use url::Url;
 
 pub fn format_bytes(bytes: u64) -> String {

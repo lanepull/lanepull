@@ -6,9 +6,9 @@
 use crate::format::{extract_domain, format_bytes};
 use crate::gdi::{fill_rect, make_font, round_rect, sc, to_wide, Palette};
 use crate::state::ThemeMode;
-use dmanager_engine::config::AppSettings;
-use dmanager_engine::manager::DownloadManager;
-use dmanager_engine::models::{
+use lanepull_core::config::AppSettings;
+use lanepull_core::manager::DownloadManager;
+use lanepull_core::models::{
     BatchCreateRequest, CapturePrompt, ConfirmCaptureRequest, CreateDownloadRequest, DownloadKind,
     FileCategory, HlsVariant, ProbeRequest, ProbeResult, RefreshUrlRequest,
 };

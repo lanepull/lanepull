@@ -8,7 +8,7 @@ use crate::format::{compute_percent, extract_domain, format_bytes, format_eta, f
 use crate::state::{
     category_label, HitAction, HitBox, StatusFilter, ThemeMode, ToastLevel, UiState, SPEED_PRESETS,
 };
-use dmanager_engine::models::{
+use lanepull_core::models::{
     DownloadKind, DownloadStatus, DownloadTask, FileCategory, SegmentState, SegmentStatus,
 };
 use std::collections::VecDeque;

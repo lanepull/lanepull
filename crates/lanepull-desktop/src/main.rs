@@ -9,12 +9,12 @@ use dialogs::{
     apply_dark_titlebar, copy_to_clipboard, show_add_download_dialog, show_confirm_capture_dialog,
     show_refresh_url_dialog, show_settings_dialog, show_speed_limit_dialog, AddDialogResult,
 };
-use dmanager_engine::config::EngineConfig;
-use dmanager_engine::db::Database;
-use dmanager_engine::manager::DownloadManager;
-use dmanager_engine::models::{CapturePrompt, DownloadStatus, UpdateDownloadRequest, WsEvent};
-use dmanager_engine::security::{apply_process_mitigations, trim_process_working_set};
-use dmanager_engine::server::{build_router, AppState};
+use lanepull_core::config::EngineConfig;
+use lanepull_core::db::Database;
+use lanepull_core::manager::DownloadManager;
+use lanepull_core::models::{CapturePrompt, DownloadStatus, UpdateDownloadRequest, WsEvent};
+use lanepull_core::security::{apply_process_mitigations, trim_process_working_set};
+use lanepull_core::server::{build_router, AppState};
 use format::format_speed;
 use gdi::{compute_search_rect, paint_main_window, sc, to_wide, FontSet, Palette};
 use state::{

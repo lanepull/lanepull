@@ -1,15 +1,18 @@
 [package]
-name = "lanepull-native"
-version = "1.0.0"
-edition = "2021"
-description = "Lanepull — Ultra-Lean Pure Win32 Native Rust Download Accelerator"
+name = "lanepull-desktop"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+description = "Ultra-light Windows desktop interface and system tray host for Lanepull"
 
 [[bin]]
 name = "lanepull"
 path = "src/main.rs"
 
 [dependencies]
-dmanager-engine = { path = "../engine", default-features = false }
+lanepull-core = { path = "../lanepull-core", default-features = false }
 axum = { version = "0.7", default-features = false, features = ["http1", "tokio"] }
 tokio = { version = "1", default-features = false, features = ["rt-multi-thread", "net", "sync", "time"] }
 url = "2"
@@ -31,10 +34,3 @@ windows-sys = { version = "0.59", features = [
     "Win32_UI_Shell_Common",
     "Win32_UI_WindowsAndMessaging",
 ] }
-
-[profile.release]
-opt-level = "z"
-lto = "fat"
-codegen-units = 1
-strip = "symbols"
-panic = "abort"

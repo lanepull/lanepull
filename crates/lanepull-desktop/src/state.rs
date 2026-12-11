@@ -1,5 +1,5 @@
-use dmanager_engine::config::AppSettings;
-use dmanager_engine::models::{DownloadStatus, DownloadTask, EngineStats, FileCategory};
+use lanepull_core::config::AppSettings;
+use lanepull_core::models::{DownloadStatus, DownloadTask, EngineStats, FileCategory};
 use std::collections::{HashMap, VecDeque};
 use std::time::Instant;
 

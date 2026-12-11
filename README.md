@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/lanepull-logo.svg" width="76" height="76" alt="Lanepull" />
+<img src="assets/brand/lanepull-logo.svg" width="76" height="76" alt="Lanepull" />
 
 # Lanepull
 
@@ -11,7 +11,7 @@ A small, quiet download manager for Windows 10 & 11.
 [![Idle RAM](https://img.shields.io/badge/Idle%20RAM-~0.54%20MB%20tray%20%7C%20~0.62%20MB%20open-10B981?style=flat-square)](#footprint)
 [![License: MIT](https://img.shields.io/badge/License-MIT-64748B?style=flat-square)](LICENSE)
 
-[Website](https://lanepull.github.io/) · [Releases](https://github.com/lanepull/lanepull/releases) · [Architecture](ARCHITECTURE.md) · [Good First Issues](https://github.com/lanepull/lanepull/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22)
+[Website](https://lanepull.github.io/) · [Releases](https://github.com/lanepull/lanepull/releases) · [Architecture](docs/ARCHITECTURE.md) · [Branching](docs/BRANCHING.md) · [Good First Issues](https://github.com/lanepull/lanepull/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22)
 
 </div>
 
@@ -64,17 +64,26 @@ $p = Get-Process lanepull; $t0 = $p.TotalProcessorTime.TotalMilliseconds; Start-
 **From source (Windows 10/11, no admin required):**
 
 ```powershell
-cd desktop-rs
-cargo build --release
-cd ..
-.\install-lanepull.ps1
+cargo build --release -p lanepull-desktop
+.\packaging\windows\install.ps1
 ```
 
 **Browser extension (Chrome / Edge / Brave):** Open `chrome://extensions` or `edge://extensions`, turn on **Developer mode**, click **Load unpacked**, and select `%LOCALAPPDATA%\Programs\Lanepull\extension` (or the extracted release zip).
 
+## Repository structure
+
+```text
+crates/lanepull-core/       Core async HTTP/HLS download engine, SQLite WAL & localhost RPC
+crates/lanepull-desktop/    Windows Win32/GDI UI, dark/light dialogs & system tray host
+extensions/chromium/        Chrome / Edge / Brave Manifest V3 companion extension
+web/                        Static landing page & strict-CSP local preview server
+packaging/                  Windows per-user installer & Winget manifests
+docs/                       Architecture & Git branching guides
+```
+
 ## Contributing & support
 
-See [ARCHITECTURE.md](ARCHITECTURE.md) for a quick map of the codebase and [CONTRIBUTING.md](CONTRIBUTING.md) for local setup. Look for [`good first issue`](https://github.com/lanepull/lanepull/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) if you want a small, well-scoped starting point.
+Pull requests target **`develop`** — see [docs/BRANCHING.md](docs/BRANCHING.md), [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), and [CONTRIBUTING.md](CONTRIBUTING.md). Look for [`good first issue`](https://github.com/lanepull/lanepull/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) if you want a well-scoped starting point.
 
 If Lanepull is useful to you, starring the repo helps others find it. Optional sponsorships via [GitHub Sponsors](https://github.com/sponsors/aisyalfawwaz) help cover code-signing and browser store fees.
 
