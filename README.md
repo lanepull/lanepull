@@ -6,6 +6,11 @@
 
 A small, quiet download manager for Windows 10 & 11.
 
+[![Release](https://img.shields.io/github/v/release/lanepull/lanepull?style=flat-square&color=2563EB)](https://github.com/lanepull/lanepull/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/lanepull/lanepull/total?style=flat-square&color=059669)](https://github.com/lanepull/lanepull/releases)
+[![Stars](https://img.shields.io/github/stars/lanepull/lanepull?style=flat-square&color=F59E0B)](https://github.com/lanepull/lanepull/stargazers)
+[![Good First Issues](https://img.shields.io/github/issues/lanepull/lanepull/good%20first%20issue?style=flat-square&color=7C3AED&label=good%20first%20issues)](https://github.com/lanepull/lanepull/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22)
+<br />
 [![Windows](https://img.shields.io/badge/Windows-10%20%26%2011-0078D4?style=flat-square)](#install)
 [![Binary](https://img.shields.io/badge/Size-3.91%20MB-2563EB?style=flat-square)](#footprint)
 [![Idle RAM](https://img.shields.io/badge/Idle%20RAM-~0.54%20MB%20tray%20%7C%20~0.62%20MB%20open-10B981?style=flat-square)](#footprint)
