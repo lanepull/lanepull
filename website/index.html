@@ -1,0 +1,734 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="theme-color" content="#09090b" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';"
+    />
+    <title>Lanepull — A quiet, lightweight download manager for Windows</title>
+    <meta
+      name="description"
+      content="A small, open-source Windows download manager (~3.9 MB, ~0.6 MB idle RAM, ~0.5 MB in the tray). Multi-lane downloads, direct disk writes without the 99% rebuild wait, and Chrome/Edge support."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Lanepull — Fast downloads, without the usual weight" />
+    <meta
+      property="og:description"
+      content="A small, MIT-licensed Windows download manager (~3.9 MB). Idles around 0.6 MB RAM (~0.5 MB in tray), avoids the 99% file-rebuild pause, and stays free of ads or trial nags."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Lanepull — A quiet, lightweight Windows download manager" />
+    <meta
+      name="twitter:description"
+      content="~3.9 MB single app, ~0.5 MB idle RAM in the tray, parallel lanes when supported, and no 99% rebuild stall. Free and open source."
+    />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="#" class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 64 64" fill="none">
+              <defs>
+                <linearGradient id="lp-nav-bg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#0f172a" />
+                  <stop offset="100%" stop-color="#1d4ed8" />
+                </linearGradient>
+              </defs>
+              <rect x="2" y="2" width="60" height="60" rx="14.5" fill="url(#lp-nav-bg)" stroke="#3b82f6" stroke-opacity="0.72" stroke-width="1.5" />
+              <polygon points="12.8,15.36 19.2,15.36 19.2,24.96 24.64,33.28 17.6,33.28 12.8,26.24" fill="#38bdf8" />
+              <polygon points="28.8,10.24 35.2,10.24 35.2,33.28 32,37.44 28.8,33.28" fill="#38bdf8" />
+              <polygon points="44.8,20.48 51.2,20.48 51.2,26.24 46.4,33.28 39.36,33.28 44.8,24.96" fill="#38bdf8" />
+              <polygon points="19.97,36.8 26.88,36.8 32,44.48 37.12,36.8 44.03,36.8 32,54.4" fill="#ffffff" />
+            </svg>
+          </span>
+          <span>Lanepull</span>
+          <span class="brand-tag">ULTRA LIGHT</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary">
+          <a href="#lightweight">Footprint</a>
+          <a href="#compare">Compare</a>
+          <a href="#download">Download</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+
+        <div class="header-actions">
+          <button id="themeToggle" class="icon-btn" type="button" title="Toggle Dark / Light Theme" aria-label="Toggle theme" aria-pressed="false">
+            <svg id="themeIconSun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+            </svg>
+            <svg id="themeIconMoon" class="is-hidden" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+          </button>
+          <a id="headerGithubBtn" href="https://github.com/aisyalfawwaz/lanepull" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-secondary nav-github-btn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+            </svg>
+            <span>Star</span>
+          </a>
+          <a href="#support" class="btn btn-sm btn-sponsor">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+            </svg>
+            <span class="sponsor-btn-label">Sponsor</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- Hero -->
+      <section class="hero">
+        <div class="container">
+          <div class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            <span id="heroEyebrow">WINDOWS 10 &amp; 11 · 3.9 MB · ~0.6 MB IDLE RAM · OPEN SOURCE</span>
+          </div>
+
+          <h1>
+            Fast downloads,<br />
+            <span>without the usual weight.</span>
+          </h1>
+
+          <p class="hero-sub">
+            Lanepull is a small, free Windows download manager built to stay out of your way. It
+            idles around <strong>0.6 MB of RAM</strong> (roughly 0.5 MB in the tray), splits
+            supported files across parallel lanes, and writes directly to disk so large downloads
+            don't stall at 99% to rebuild.
+          </p>
+
+          <div class="hero-cta">
+            <a href="#download" class="btn btn-primary">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 4v12m0 0l-5-5m5 5l5-5M5 20h14" />
+              </svg>
+              Download for Windows (3.9 MB)
+            </a>
+            <a id="heroGithubBtn" href="https://github.com/aisyalfawwaz/lanepull" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+              </svg>
+              Star on GitHub
+            </a>
+            <a href="#compare" class="btn btn-ghost">
+              Compare Trade-offs →
+            </a>
+          </div>
+
+          <div class="hero-meta">
+            <span>MIT licensed</span>
+            <span>·</span>
+            <span>No ads or trial nags</span>
+            <span>·</span>
+            <span>~0% idle CPU</span>
+            <span>·</span>
+            <span>Chrome, Edge &amp; Brave companion</span>
+          </div>
+
+          <!-- Grounded, Measured Numbers -->
+          <div class="metrics-strip">
+            <div class="metric-cell">
+              <div class="metric-val accent-val">~0.6 MB</div>
+              <div class="metric-label">Idle RAM while open</div>
+              <div class="metric-note">~0.5 MB in tray (rises during transfers)</div>
+            </div>
+            <div class="metric-cell">
+              <div class="metric-val" id="metricBinarySize">3.9 MB</div>
+              <div class="metric-label">Single executable</div>
+              <div class="metric-note">No bundled browser or heavy runtime</div>
+            </div>
+            <div class="metric-cell">
+              <div class="metric-val">No merge</div>
+              <div class="metric-label">Wait at 99%</div>
+              <div class="metric-note">Writes straight to final file offsets</div>
+            </div>
+            <div class="metric-cell">
+              <div class="metric-val">Free</div>
+              <div class="metric-label">Open source (MIT)</div>
+              <div class="metric-note">No license key, no nag popups</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Interactive Speed Illustration -->
+      <section class="demo-section" aria-label="Illustrative download speed comparison">
+        <div class="container">
+          <div class="demo-frame">
+            <div class="demo-titlebar">
+              <div class="demo-title-left">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+                </svg>
+                <span>How Parallel Lanes Work (Illustrative Simulation)</span>
+              </div>
+              <div class="demo-mode-tabs" role="tablist" aria-label="Download speed mode">
+                <button class="mode-tab" role="tab" aria-selected="false" data-mode="1" type="button">1x Single Lane</button>
+                <button class="mode-tab active" role="tab" aria-selected="true" data-mode="8" type="button">8x Lanepull</button>
+                <button class="mode-tab" role="tab" aria-selected="false" data-mode="16" type="button">16x Lanepull</button>
+              </div>
+            </div>
+
+            <div class="demo-body">
+              <div class="demo-file-row">
+                <div class="demo-file-meta">
+                  <div class="file-chip" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="2" y="4" width="20" height="16" rx="2" />
+                      <polygon points="10 9 15 12 10 15 10 9" fill="currentColor" stroke="none" />
+                    </svg>
+                  </div>
+                  <div>
+                    <div class="demo-filename">Holiday_4K_Video.mp4</div>
+                    <div class="demo-submeta" id="demoSubmeta">240.0 MB example · 8 parallel lanes (when supported by server)</div>
+                  </div>
+                </div>
+
+                <div class="demo-controls">
+                  <button id="demoRunBtn" class="btn btn-sm btn-primary" type="button">Pause</button>
+                  <button id="demoResetBtn" class="btn btn-sm btn-secondary" type="button">Replay</button>
+                </div>
+              </div>
+
+              <div class="demo-kpis">
+                <div class="kpi-box">
+                  <div class="kpi-label">Progress</div>
+                  <div class="kpi-value" id="kpiProgress">0.0%</div>
+                </div>
+                <div class="kpi-box">
+                  <div class="kpi-label">Simulated Rate</div>
+                  <div class="kpi-value accent" id="kpiSpeed">0.0 MB/s</div>
+                </div>
+                <div class="kpi-box">
+                  <div class="kpi-label">Elapsed</div>
+                  <div class="kpi-value" id="kpiElapsed">0.0s</div>
+                </div>
+                <div class="kpi-box">
+                  <div class="kpi-label">Status</div>
+                  <div class="kpi-value" id="kpiStatus">Downloading</div>
+                </div>
+              </div>
+
+              <div class="segmap-head">
+                <span class="segmap-title" id="segmapTitle">Lane Map (8 parts)</span>
+                <span class="segmap-event" id="segmapEvent">Downloading 8 parts in parallel...</span>
+              </div>
+
+              <div class="segmap-track" id="segmapTrack" aria-label="Download parts progress bar"></div>
+
+              <div class="demo-bottom">
+                <div class="seg-legend">
+                  <span class="legend-item"><span class="swatch swatch-done"></span>Done</span>
+                  <span class="legend-item"><span class="swatch swatch-active"></span>Active lane</span>
+                  <span class="legend-item"><span class="swatch swatch-assisted"></span>Helped by free lane</span>
+                  <span class="legend-item"><span class="swatch swatch-waiting"></span>Waiting</span>
+                </div>
+                <div class="spark-wrap" aria-hidden="true">
+                  <svg id="demoSpark" viewBox="0 0 212 36" preserveAspectRatio="none">
+                    <path id="sparkArea" fill="rgba(37, 99, 235, 0.22)" d="" />
+                    <path id="sparkLine" fill="none" stroke="#3b82f6" stroke-width="1.6" d="" />
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Light Footprint: Grounded RAM Proof -->
+      <section class="section" id="lightweight">
+        <div class="container">
+          <div class="section-head">
+            <div class="section-kicker">Light Footprint</div>
+            <h2>Small enough to forget it's running.</h2>
+            <p class="section-lead">
+              A download manager spends most of its life sitting quietly in the background waiting
+              for your next link. It shouldn't cost a few hundred megabytes of memory just to stay
+              ready.
+            </p>
+          </div>
+
+          <div class="ram-proof-card">
+            <div class="ram-proof-head">
+              <div>
+                <div class="ram-proof-title">Typical Idle Memory on Windows 11 (Lower is Better)</div>
+                <div class="ram-proof-sub">Private Working Set at rest · Measured on our test machine; active multi-lane transfers use more memory temporarily</div>
+              </div>
+              <span class="badge-free">IDLE FOOTPRINT</span>
+            </div>
+
+            <div class="ram-bars">
+              <div class="ram-row">
+                <div class="ram-label-row">
+                  <span class="ram-name ram-name-strong">Lanepull (in system tray)</span>
+                  <span class="ram-val ram-val-best">~0.54 MB</span>
+                </div>
+                <div class="ram-track">
+                  <div class="ram-fill ram-fill-tray"></div>
+                </div>
+              </div>
+
+              <div class="ram-row">
+                <div class="ram-label-row">
+                  <span class="ram-name ram-name-strong">Lanepull (window open, idle)</span>
+                  <span class="ram-val ram-val-open">~0.62 MB</span>
+                </div>
+                <div class="ram-track">
+                  <div class="ram-fill ram-fill-open"></div>
+                </div>
+              </div>
+
+              <div class="ram-row">
+                <div class="ram-label-row">
+                  <span class="ram-name">Other download managers</span>
+                  <span class="ram-val">~3 – 25 MB</span>
+                </div>
+                <div class="ram-track">
+                  <div class="ram-fill ram-fill-other"></div>
+                </div>
+              </div>
+
+              <div class="ram-row">
+                <div class="ram-label-row">
+                  <span class="ram-name">Typical web-wrapped desktop apps</span>
+                  <span class="ram-val">~150 – 300 MB</span>
+                </div>
+                <div class="ram-track">
+                  <div class="ram-fill ram-fill-heavy"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="ram-pillars">
+              <div class="ram-pillar">
+                <strong>Tucks into the tray</strong>
+                <span>Closes quietly to Show hidden icons (^) with practically zero idle CPU wakeups.</span>
+              </div>
+              <div class="ram-pillar">
+                <strong>Confirm before starting</strong>
+                <span>A quick browser popup lets you rename the file, pick a folder, or set a speed cap first.</span>
+              </div>
+              <div class="ram-pillar">
+                <strong>Nothing extra installed</strong>
+                <span>No background updater service, no ads, no account wall, and no telemetry.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Thoughtful Everyday Benefits -->
+      <section class="section" id="benefits">
+        <div class="container">
+          <div class="section-head">
+            <div class="section-kicker">Thoughtful Details</div>
+            <h2>Built for the annoying parts of downloading large files.</h2>
+            <p class="section-lead">
+              Nothing bloated — just the practical details that matter when you're pulling
+              multi-gigabyte games, backups, or videos over an imperfect connection.
+            </p>
+          </div>
+
+          <div class="arch-grid">
+            <article class="arch-item">
+              <div class="arch-top">
+                <div class="arch-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+                  </svg>
+                </div>
+                <span class="arch-file">Parallel Lanes</span>
+              </div>
+              <h3>Faster when servers allow it</h3>
+              <p>
+                Splits supported downloads across up to 32 parallel connections. When one lane
+                finishes early, it can split and help a slower lane finish instead of sitting idle.
+                Falls back cleanly to a single stream when a server doesn't support ranges.
+              </p>
+            </article>
+
+            <article class="arch-item">
+              <div class="arch-top">
+                <div class="arch-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10" />
+                    <polyline points="12 6 12 12 16 14" />
+                  </svg>
+                </div>
+                <span class="arch-file">Direct Disk I/O</span>
+              </div>
+              <h3>No long wait at 99%</h3>
+              <p>
+                Many tools save into temporary part files and then spend minutes copying gigabytes
+                together at the end. Lanepull writes directly to each byte offset in the final file,
+                so it's ready right after the last chunk lands.
+              </p>
+            </article>
+
+            <article class="arch-item">
+              <div class="arch-top">
+                <div class="arch-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                    <path d="m9 12 2 2 4-4" />
+                  </svg>
+                </div>
+                <span class="arch-file">Resilient Resume</span>
+              </div>
+              <h3>Built for flaky Wi-Fi and expired links</h3>
+              <p>
+                Progress is saved safely as chunks finish. If your Wi-Fi drops, your PC restarts, or
+                a signed link expires halfway through a 5 GB archive, you can swap in a fresh URL
+                and pick up where you left off.
+              </p>
+            </article>
+
+            <article class="arch-item">
+              <div class="arch-top">
+                <div class="arch-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10" />
+                    <line x1="2" y1="12" x2="22" y2="12" />
+                    <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+                  </svg>
+                </div>
+                <span class="arch-file">Browser Companion</span>
+              </div>
+              <h3>Works quietly with Chrome, Edge &amp; Brave</h3>
+              <p>
+                Hands off browser downloads and streaming video playlists locally over 127.0.0.1
+                with your session cookies intact, so login-protected links work without anything
+                leaving your PC.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Honest Comparison -->
+      <section class="section" id="compare">
+        <div class="container">
+          <div class="section-head">
+            <div class="section-kicker">Honest Comparison</div>
+            <h2>Where Lanepull fits.</h2>
+            <p class="section-lead">
+              A plain look at the strengths and real trade-offs compared with traditional download
+              managers and your browser's built-in downloader.
+            </p>
+          </div>
+
+          <div class="table-wrap">
+            <table class="compare-table">
+              <thead>
+                <tr>
+                  <th>What Matters</th>
+                  <th class="col-lp">Lanepull</th>
+                  <th>Other Download Managers</th>
+                  <th>Browser Default</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Cost &amp; Licensing</td>
+                  <td class="col-lp"><span class="badge-free">FREE · MIT LICENSE</span></td>
+                  <td>Often paid ($25+) or trial-limited</td>
+                  <td>Free</td>
+                </tr>
+                <tr>
+                  <td>Idle Memory (Win 11)</td>
+                  <td class="col-lp">~0.6 MB open · ~0.5 MB in tray</td>
+                  <td>Typically 3 – 25 MB</td>
+                  <td>Shares browser memory</td>
+                </tr>
+                <tr>
+                  <td>Multi-Connection Speed</td>
+                  <td class="col-lp">Up to 32 lanes (when server allows ranges)</td>
+                  <td>Multi-connection, varies by app</td>
+                  <td>Single connection</td>
+                </tr>
+                <tr>
+                  <td>Finalizing Large Files</td>
+                  <td class="col-lp">Direct offset writes (no merge pause)</td>
+                  <td>Often rebuilds temp chunks at 99%</td>
+                  <td>Direct write</td>
+                </tr>
+                <tr>
+                  <td>Expired Download Links</td>
+                  <td class="col-lp">Swap URL &amp; keep existing progress</td>
+                  <td>Varies by app</td>
+                  <td>Usually restarts from 0%</td>
+                </tr>
+                <tr>
+                  <td>Per-File Speed Limits</td>
+                  <td class="col-lp">Cap individual files or global speed</td>
+                  <td>Usually global limit only</td>
+                  <td>Not built in</td>
+                </tr>
+                <tr>
+                  <td>Interface &amp; Size</td>
+                  <td class="col-lp">Compact Dark &amp; Light UI · 3.9 MB file</td>
+                  <td>Often dated dialogs or ad banners</td>
+                  <td>Basic download bar</td>
+                </tr>
+                <tr>
+                  <td>Current Trade-off</td>
+                  <td class="col-lp">Unsigned binary (Windows SmartScreen prompt on first run)</td>
+                  <td>Signed commercial installers</td>
+                  <td>Built into browser</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Download & Quick Start -->
+      <section class="section" id="download">
+        <div class="container">
+          <div class="section-head">
+            <div class="section-kicker">Download</div>
+            <h2>Try it in half a minute.</h2>
+            <p class="section-lead">
+              Portable, per-user install, and clean to uninstall if it's not for you.
+            </p>
+          </div>
+
+          <div class="download-grid">
+            <div class="panel-card">
+              <div class="release-top">
+                <div class="release-title">Lanepull for Windows</div>
+                <span class="release-pill">v1.0 · Windows 10 &amp; 11 (x64)</span>
+              </div>
+              <p class="release-desc">
+                One 3.9 MB executable. Idles around 0.6 MB RAM while open (~0.5 MB in the tray),
+                needs no account, and lets you verify the exact SHA-256 checksum or build from
+                source yourself.
+              </p>
+
+              <div class="download-cta-row">
+                <a id="primaryDownloadBtn" href="./downloads/lanepull.exe" class="btn btn-primary">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 4v12m0 0l-5-5m5 5l5-5M5 20h14" />
+                  </svg>
+                  <span id="primaryDownloadLabel">Download for Windows (3.9 MB)</span>
+                </a>
+                <a id="downloadGithubBtn" href="https://github.com/aisyalfawwaz/lanepull" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+                  Inspect Source on GitHub
+                </a>
+              </div>
+
+              <div class="checksum-box">
+                <div class="checksum-head">
+                  <span>File Checksum (SHA-256)</span>
+                  <button id="checksumCopyBtn" class="copy-mini" type="button" data-label="Copy" data-copy="38559d040c2b7d2d0a25d71797ed39f5b18e4b7ec74fd914f15a14d250e960c8">
+                    Copy
+                  </button>
+                </div>
+                <div class="checksum-val" id="checksumVal">
+                  38559d040c2b7d2d0a25d71797ed39f5b18e4b7ec74fd914f15a14d250e960c8
+                </div>
+              </div>
+            </div>
+
+            <div class="panel-card">
+              <div class="setup-tabs" role="tablist" aria-label="Setup guide">
+                <button class="setup-tab active" role="tab" aria-selected="true" aria-controls="pane-ext" data-pane="pane-ext" type="button">Connect Chrome &amp; Edge</button>
+                <button class="setup-tab" role="tab" aria-selected="false" aria-controls="pane-install" data-pane="pane-install" type="button">Per-User Install</button>
+              </div>
+
+              <div id="pane-ext" class="setup-pane active" role="tabpanel">
+                <ol class="step-list">
+                  <li>Open <code>chrome://extensions</code> or <code>edge://extensions</code> in your browser.</li>
+                  <li>Turn on <strong>Developer mode</strong>.</li>
+                  <li>Click <strong>Load unpacked</strong> and choose the Lanepull <code>extension</code> folder.</li>
+                  <li>Open <strong>Lanepull</strong> — the extension pairs locally using your token.</li>
+                </ol>
+              </div>
+
+              <div id="pane-install" class="setup-pane" role="tabpanel">
+                <ol class="step-list">
+                  <li>Installs into your user folder and creates Start Menu &amp; Desktop shortcuts.</li>
+                  <li>No admin prompt needed — removable anytime from Windows Installed Apps.</li>
+                  <li>Pre-pairs the Chrome &amp; Edge extension folder automatically.</li>
+                </ol>
+                <div class="cmd-block">
+                  <code>.\install-lanepull.ps1</code>
+                  <button class="copy-mini" type="button" data-label="Copy" data-copy=".\install-lanepull.ps1">Copy</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Honest FAQ -->
+      <section class="section" id="faq">
+        <div class="container">
+          <div class="section-head">
+            <div class="section-kicker">Questions</div>
+            <h2>Honest answers before you install.</h2>
+          </div>
+
+          <div class="faq-grid">
+            <details class="faq-item" open>
+              <summary class="faq-q">Does it always stay under 1 MB of RAM?</summary>
+              <p class="faq-a">
+                While idle, yes — typically around 0.6 MB open and ~0.5 MB tucked in the system
+                tray on Windows 11, because it doesn't embed a web browser runtime. During active
+                multi-lane downloads, memory temporarily rises for network and disk buffers, then
+                drops back down once transfers finish.
+              </p>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-q">Will every download actually be faster?</summary>
+              <p class="faq-a">
+                It depends on the server. When a host supports byte-range requests and throttles
+                individual connections, parallel lanes make a noticeable difference. If a server
+                limits total bandwidth per IP or disables range requests, Lanepull automatically
+                uses a single stream.
+              </p>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-q">Why does Windows show "Unknown publisher" on first run?</summary>
+              <p class="faq-a">
+                Windows code-signing certificates cost a few hundred dollars a year. Because
+                Lanepull is an independent free project, releases aren't signed yet. Every GitHub
+                release ships with SHA-256 checksums, and you can inspect and compile the code
+                directly from source.
+              </p>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-q">How does browser integration stay private?</summary>
+              <p class="faq-a">
+                The extension communicates strictly with Lanepull on your own machine
+                (<code>127.0.0.1</code>) using a local token, rejecting requests from web pages.
+                Captured cookies are stored encrypted locally and never sent anywhere else.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- Support: Warm & Low-Pressure -->
+      <section class="section" id="support">
+        <div class="container">
+          <div class="coffee-card">
+            <div class="coffee-copy">
+              <div class="section-kicker kicker-amber">Independent &amp; Open Source</div>
+              <h2>Free to use. Supported if you'd like.</h2>
+              <p>
+                Lanepull won't lock features behind a paywall or interrupt you with trial popups. If
+                it ends up saving you time, leaving a GitHub star helps other people find it — and
+                optional GitHub Sponsorships help cover the practical costs of shipping software
+                cleanly:
+              </p>
+              <ul class="funding-list">
+                <li>
+                  <svg class="funding-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+                  <span>An official Windows code-signing certificate (to remove SmartScreen warnings)</span>
+                </li>
+                <li>
+                  <svg class="funding-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+                  <span>Publishing the extension on the Chrome Web Store &amp; Edge Add-ons</span>
+                </li>
+                <li>
+                  <svg class="funding-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
+                  <span>Long-term maintenance, bug fixes, and future macOS / Linux ports</span>
+                </li>
+              </ul>
+
+              <div class="community-actions">
+                <a id="supportGithubBtn" href="https://github.com/aisyalfawwaz/lanepull" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-secondary">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                  </svg>
+                  Star on GitHub
+                </a>
+                <button id="shareSiteBtn" class="btn btn-sm btn-ghost" type="button" data-label="Copy Link">
+                  Copy Link
+                </button>
+              </div>
+            </div>
+
+            <div class="coffee-box">
+              <div class="coffee-tiers" role="group" aria-label="Sponsorship amount">
+                <button class="tier-btn active" type="button" aria-pressed="true" data-label="Sponsor $5 via GitHub" data-note="A small thank-you that keeps maintenance and bug fixes going.">
+                  <span class="tier-cups">One-time</span>
+                  <span class="tier-price">$5</span>
+                </button>
+                <button class="tier-btn" type="button" aria-pressed="false" data-label="Sponsor $15 via GitHub" data-note="Helps cover Chrome Web Store & Edge Add-ons listing and testing.">
+                  <span class="tier-cups">Backer</span>
+                  <span class="tier-price">$15</span>
+                </button>
+                <button class="tier-btn" type="button" aria-pressed="false" data-label="Sponsor $25 via GitHub" data-note="Goes toward an official Windows code-signing certificate.">
+                  <span class="tier-cups">Supporter</span>
+                  <span class="tier-price">$25</span>
+                </button>
+              </div>
+
+              <p class="tier-note" id="tierNote">
+                A small thank-you that keeps maintenance and bug fixes going.
+              </p>
+
+              <a
+                id="sponsorCtaLink"
+                href="https://github.com/sponsors/aisyalfawwaz"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-sponsor coffee-cta-full"
+              >
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+                </svg>
+                <span id="sponsorCtaText">Sponsor $5 via GitHub</span>
+              </a>
+
+              <p class="coffee-footnote">
+                Completely optional · 0% platform fee via GitHub Sponsors · A star helps just as much
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          <strong class="footer-brand">Lanepull</strong> · Quiet, lightweight, and open source (MIT).
+        </div>
+        <div class="footer-links">
+          <a href="#lightweight">Footprint</a>
+          <a href="#compare">Compare</a>
+          <a href="#download">Download</a>
+          <a id="footerGithubLink" href="https://github.com/aisyalfawwaz/lanepull" target="_blank" rel="noopener noreferrer">
+            GitHub
+          </a>
+          <a id="footerSponsorLink" href="https://github.com/sponsors/aisyalfawwaz" target="_blank" rel="noopener noreferrer">
+            GitHub Sponsors
+          </a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

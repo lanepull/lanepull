@@ -1,0 +1,36 @@
+# Rust
+/engine/target
+/engine/Cargo.lock
+/desktop-rs/target
+/desktop-rs/Cargo.lock
+**/*.rs.bk
+
+# Node / Electron
+node_modules/
+**/node_modules/
+/desktop/dist/
+/desktop/dist-electron/
+/desktop/release/
+/desktop/out/
+/desktop/resources/bin/
+
+# Legacy local-only files (excluded from clean public Lanepull repo)
+/desktop/
+/package.json
+/install-dmanager.ps1
+/start-dmanager.ps1
+/start-dmanager-rust.ps1
+
+# Runtime / DB / Logs / Staged Binaries
+*.db
+*.db-wal
+*.db-shm
+*.dm.part
+*.lp.part
+/website/downloads/*.exe
+/dist/
+*.log
+.DS_Store
+Thumbs.db
+.env
+.env.local

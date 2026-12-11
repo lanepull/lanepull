@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lanepull Companion</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header class="header">
+        <div class="brand">
+          <div class="logo" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 64 64" fill="none">
+              <defs>
+                <linearGradient id="lp-p-bg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#0f172a" />
+                  <stop offset="100%" stop-color="#1d4ed8" />
+                </linearGradient>
+              </defs>
+              <rect x="2" y="2" width="60" height="60" rx="14.5" fill="url(#lp-p-bg)" stroke="#3b82f6" stroke-opacity="0.72" stroke-width="1.5" />
+              <polygon points="12.8,15.36 19.2,15.36 19.2,24.96 24.64,33.28 17.6,33.28 12.8,26.24" fill="#38bdf8" />
+              <polygon points="28.8,10.24 35.2,10.24 35.2,33.28 32,37.44 28.8,33.28" fill="#38bdf8" />
+              <polygon points="44.8,20.48 51.2,20.48 51.2,26.24 46.4,33.28 39.36,33.28 44.8,24.96" fill="#38bdf8" />
+              <polygon points="19.97,36.8 26.88,36.8 32,44.48 37.12,36.8 44.03,36.8 32,54.4" fill="#ffffff" />
+            </svg>
+          </div>
+          <div>
+            <div class="title">Lanepull</div>
+            <div class="subtitle">Ultra-Light · &lt;1 MB RAM</div>
+          </div>
+        </div>
+        <span id="statusBadge" class="badge offline" role="status">Checking...</span>
+      </header>
+
+      <div id="feedback" class="feedback" role="alert" aria-live="polite"></div>
+
+      <section class="card settings-card">
+        <div class="toggle-row">
+          <div class="toggle-copy">
+            <div class="label">Auto-Intercept Downloads</div>
+            <div class="hint">Hand off browser downloads &amp; cookies to Lanepull</div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="autoInterceptToggle" aria-label="Auto-Intercept Downloads" />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="toggle-row">
+          <div class="toggle-copy">
+            <div class="label">Confirm Download Dialog</div>
+            <div class="hint">Review save path, file size &amp; speed before starting</div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="confirmDialogToggle" aria-label="Confirm Download Dialog" />
+            <span class="slider"></span>
+          </label>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="section-head">
+          <span class="label">Detected Media (<span id="mediaCount">0</span>)</span>
+          <button id="clearMediaBtn" class="link-btn" type="button">Clear</button>
+        </div>
+        <div id="mediaList" class="media-list">
+          <div class="empty">Play a video or HLS stream on this tab to capture it here.</div>
+        </div>
+      </section>
+
+      <details id="pairingDetails" class="card pairing-card">
+        <summary class="pairing-summary">
+          <span class="label">App Connection</span>
+          <span class="chevron" aria-hidden="true">▾</span>
+        </summary>
+        <div class="pairing-body">
+          <div class="field">
+            <label for="endpointInput">Connection Address</label>
+            <input id="endpointInput" type="text" placeholder="http://127.0.0.1:17654" autocomplete="off" spellcheck="false" />
+          </div>
+          <div class="field">
+            <label for="tokenInput">Auth Token (from Lanepull Settings)</label>
+            <input id="tokenInput" type="password" placeholder="lp_..." autocomplete="off" />
+          </div>
+          <div class="actions">
+            <button id="saveBtn" class="primary-btn" type="button">Save &amp; Verify Connection</button>
+          </div>
+        </div>
+      </details>
+    </div>
+    <script src="popup.js"></script>
+  </body>
+</html>
