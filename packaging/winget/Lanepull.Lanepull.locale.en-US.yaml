@@ -1,0 +1,27 @@
+# Created for microsoft/winget-pkgs
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.defaultLocale.1.6.0.schema.json
+
+PackageIdentifier: Lanepull.Lanepull
+PackageVersion: 1.0.0
+PackageLocale: en-US
+Publisher: Lanepull
+PublisherUrl: https://github.com/lanepull
+PublisherSupportUrl: https://github.com/lanepull/lanepull/issues
+PackageName: Lanepull
+PackageUrl: https://lanepull.github.io/
+License: MIT
+LicenseUrl: https://github.com/lanepull/lanepull/blob/main/LICENSE
+ShortDescription: A quiet, lightweight multi-lane download manager for Windows.
+Description: |-
+  Lanepull is a small, open-source download manager for Windows 10 and 11 (~3.9 MB single executable, ~0.6 MB idle RAM).
+  It splits supported downloads across up to 32 parallel connections, writes chunks directly to final file offsets without a 99% merge pause, supports SQLite WAL crash recovery and expired URL refresh, and includes an optional Chrome/Edge/Brave extension.
+Moniker: lanepull
+Tags:
+- download-manager
+- downloader
+- hls
+- lightweight
+- open-source
+ReleaseNotesUrl: https://github.com/lanepull/lanepull/releases/tag/v1.0.0
+ManifestType: defaultLocale
+ManifestVersion: 1.6.0

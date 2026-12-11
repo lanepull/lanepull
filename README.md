@@ -1,89 +1,67 @@
 <div align="center">
 
-<img src="website/favicon.svg" width="80" height="80" alt="Lanepull" />
+<img src="assets/lanepull-logo.svg" width="76" height="76" alt="Lanepull" />
 
 # Lanepull
 
-**A quiet, lightweight download manager for Windows.**
+A small, quiet download manager for Windows 10 & 11.
 
 [![Windows](https://img.shields.io/badge/Windows-10%20%26%2011-0078D4?style=flat-square)](#install)
-[![Size](https://img.shields.io/badge/Binary-~3.9%20MB-2563EB?style=flat-square)](#footprint--measurements)
-[![Idle RAM](https://img.shields.io/badge/Idle%20RAM-~0.54%20MB%20tray%20%7C%20~0.62%20MB%20open-10B981?style=flat-square)](#footprint--measurements)
+[![Binary](https://img.shields.io/badge/Size-3.91%20MB-2563EB?style=flat-square)](#footprint)
+[![Idle RAM](https://img.shields.io/badge/Idle%20RAM-~0.54%20MB%20tray%20%7C%20~0.62%20MB%20open-10B981?style=flat-square)](#footprint)
 [![License: MIT](https://img.shields.io/badge/License-MIT-64748B?style=flat-square)](LICENSE)
 
-[Website](https://lanepull.github.io/) · [Releases](https://github.com/lanepull/lanepull/releases) · [Install](#install) · [Browser Extension](#browser-extension) · [Measurements](#footprint--measurements) · [Known Trade-offs](#known-trade-offs)
+[Website](https://lanepull.github.io/) · [Releases](https://github.com/lanepull/lanepull/releases) · [Architecture](ARCHITECTURE.md) · [Good First Issues](https://github.com/lanepull/lanepull/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22)
 
 </div>
 
 ---
 
-## Why I built this
+We built Lanepull because we wanted a Windows download manager that stays out of the way: no paid nags, no 200 MB idle background process, and no long freeze at 99% waiting to stitch temporary chunks back together.
 
-Most download tools on Windows tend to fall into one of three buckets: paid apps with frequent trial popups, older utilities whose interfaces feel frozen in 2003, or modern web-wrapped apps that sit at 150–300 MB of RAM just waiting in the background.
+It ships as a single `3.91 MB` executable with a Manifest V3 companion extension for Chrome, Edge, and Brave.
 
-**Lanepull** is an attempt at something quieter: a small single executable (~3.9 MB) that stays near half a megabyte of RAM while idle in the tray, splits supported downloads across parallel connections, and writes directly to final file offsets so multi-gigabyte files don't freeze at 99% waiting to merge temporary chunks.
+## What it does
 
-It is free, MIT-licensed, and has no telemetry, ads, or bundled updaters.
+- **Stays light at rest:** Around `0.62 MB` private working set while open and `~0.54 MB` in the system tray, with ~0% idle CPU. Memory rises temporarily during active multi-lane transfers for buffers, then drops back down.
+- **Parallel lanes when supported:** Uses up to 32 connections on servers that allow HTTP byte ranges, splitting remaining work when a lane finishes early. Falls back to a single stream otherwise.
+- **Direct offset writes:** Writes chunks straight to their final positions on disk, avoiding a separate post-download merge step on multi-gigabyte files.
+- **Safe resume & URL refresh:** Checkpoints progress in SQLite WAL so dropped connections, restarts, or expired signed URLs don't cost your progress.
+- **Local browser bridge:** Catches browser downloads and HLS (`.m3u8`) streams over `127.0.0.1` only, with a confirm popup before starting, token auth, and Windows DPAPI cookie encryption.
 
----
+## Footprint
 
-## What it does well
+Measured on Windows 11 (x64) at rest via Windows Performance Counters (`Working Set - Private`) and a 3-second idle CPU sample. Numbers will vary slightly across machines:
 
-- **Small idle footprint:** Around `0.62 MB` private working set with the main window open at rest, and `~0.54 MB` when tucked into the Windows system tray, with ~0% idle CPU. *(Memory rises temporarily during active multi-lane transfers for network and disk buffers, then settles back down afterward.)*
-- **Parallel lanes when servers allow it:** Opens up to 32 connections on servers that support HTTP byte ranges. When one lane finishes early, it can split the largest remaining range to help slower lanes catch up. If a server doesn't support range requests, it falls back cleanly to a single stream.
-- **No 99% merge pause:** Chunks are written straight to their final file offsets on disk instead of concatenating temporary part files after completion.
-- **Crash recovery & link refresh:** Transfer state is checkpointed in SQLite WAL. If your Wi-Fi drops, Windows restarts, or a temporary signed URL expires halfway through a large file, you can paste a fresh URL and keep your existing progress.
-- **Browser companion (Chrome / Edge / Brave):** Manifest V3 extension with a clean dark/light confirm dialog (rename, pick folder, adjust lanes, or set a speed cap before starting) plus HLS (`.m3u8`) playlist detection.
-- **Local-first security:** The extension bridge binds strictly to `127.0.0.1` with constant-time token auth, `Host` / `Origin` checks (rejecting cross-origin web pages and `Origin: null`), SSRF/redirect filtering, and Windows DPAPI encryption for captured cookies.
-
----
-
-## Footprint & measurements
-
-Measured on Windows 11 (x64) at rest using Windows Performance Counters (`Working Set - Private`) and a 3-second idle CPU sample. Results vary slightly across machines and Windows builds:
-
-| Metric | Lanepull (measured) | Typical other download managers | Typical web-wrapped desktop apps |
+| Metric | Lanepull | Typical other download managers | Typical web-wrapped apps |
 |---|---:|---:|---:|
-| Executable size | ~3.9 MB | 12 – 45 MB | 80 – 180 MB |
-| Idle RAM (window open) | ~0.62 MB | 3 – 25 MB | 150 – 300 MB |
-| Idle RAM (system tray) | ~0.54 MB | 3 – 15 MB | 100 – 220 MB |
-| Idle CPU (3 s window) | ~0.0% (`0 ms`) | 0.0 – 0.3% | 0.2 – 2.0% |
-| Post-download merge at 99% | None (direct offset I/O) | Often pauses on large files | Varies |
+| Executable size | 3.91 MB | 12 – 45 MB | 80 – 180 MB |
+| Idle RAM (open) | ~0.62 MB | 3 – 25 MB | 150 – 300 MB |
+| Idle RAM (tray) | ~0.54 MB | 3 – 15 MB | 100 – 220 MB |
+| Idle CPU (3 s) | ~0.0% (`0 ms`) | 0.0 – 0.3% | 0.2 – 2.0% |
 
-### Measure it yourself
-
-Rather than taking numbers in a README at face value, you can check `lanepull.exe` directly on your own PC in PowerShell:
+Verify on your own PC in PowerShell:
 
 ```powershell
 # Private Working Set (matches Task Manager's Memory column)
 [math]::Round((Get-Counter "\Process(lanepull)\Working Set - Private").CounterSamples[0].CookedValue / 1MB, 2)
 
-# Idle CPU time over 3 seconds (in milliseconds)
+# Idle CPU time across 3 seconds (ms)
 $p = Get-Process lanepull; $t0 = $p.TotalProcessorTime.TotalMilliseconds; Start-Sleep 3; $p.Refresh(); [math]::Round($p.TotalProcessorTime.TotalMilliseconds - $t0, 2)
 ```
 
----
+## Current limitations
 
-## Known trade-offs
-
-Being upfront about what Lanepull *doesn't* have yet:
-
-- **Windows SmartScreen prompt:** Releases aren't code-signed yet because EV/OV signing certificates cost a few hundred dollars per year. Every release includes `SHA256SUMS.txt`, and you can always inspect and compile it directly from source.
-- **Windows only (for now):** The ultra-light UI talks directly to Windows APIs (`Win32` / `GDI` / `DWM`). macOS and Linux builds are not yet available.
-- **No BitTorrent / Magnet links yet:** Focused strictly on HTTP/HTTPS downloads and HLS (`.m3u8`) streams for now.
-- **Server speed limits still apply:** Parallel lanes help most when a server throttles per connection. If a host caps bandwidth per IP or disables range requests, speed will naturally match a single connection.
-
----
+- **Unsigned binary:** Windows SmartScreen may show an "Unknown publisher" notice on first run until we can fund a code-signing certificate. Releases include `SHA256SUMS.txt`, and building from source takes ~2 minutes.
+- **Windows only for now:** The UI talks directly to Win32 / GDI / DWM.
+- **HTTP/HTTPS & HLS only:** No BitTorrent or Magnet links yet.
+- **Server caps still apply:** Parallel lanes help when a host throttles per connection, not when it caps total speed per IP.
 
 ## Install
 
-### Option 1 — Download a prebuilt release
+**Prebuilt:** Download `lanepull.exe` and `lanepull-extension.zip` from [GitHub Releases](https://github.com/lanepull/lanepull/releases/latest) and verify against `SHA256SUMS.txt`.
 
-Grab `lanepull.exe` and `lanepull-extension.zip` from [GitHub Releases](https://github.com/lanepull/lanepull/releases/latest), verify against `SHA256SUMS.txt`, and run `lanepull.exe` directly (portable) or place it anywhere you like.
-
-### Option 2 — Build & install from source (Windows 10/11, no admin required)
-
-Requires the Rust toolchain (`msvc` target):
+**From source (Windows 10/11, no admin required):**
 
 ```powershell
 cd desktop-rs
@@ -92,40 +70,12 @@ cd ..
 .\install-lanepull.ps1
 ```
 
-`install-lanepull.ps1` installs into `%LOCALAPPDATA%\Programs\Lanepull\`, creates Start Menu & Desktop shortcuts, registers a clean uninstaller in Windows **Installed Apps**, and pre-pairs the browser extension with your local token.
-
-### Browser extension
-
-1. Open `chrome://extensions`, `edge://extensions`, or `brave://extensions`.
-2. Enable **Developer mode**.
-3. Click **Load unpacked** and select `%LOCALAPPDATA%\Programs\Lanepull\extension` (or the unzipped `lanepull-extension` folder from Releases).
-4. Start **Lanepull** — the popup should show **Online**.
-
----
-
-## Project layout
-
-```text
-├── engine/          # Async multi-lane HTTP/HLS engine, SQLite WAL persistence & local RPC
-├── desktop-rs/      # Compact Windows UI, dark/light owner-draw dialogs & system tray
-├── extension/       # Chrome / Edge / Brave Manifest V3 companion extension
-├── website/         # Static product site & strict-CSP local preview server
-└── install-lanepull.ps1
-```
-
-Run the engine test suite:
-
-```powershell
-cd engine
-cargo test
-```
-
----
+**Browser extension (Chrome / Edge / Brave):** Open `chrome://extensions` or `edge://extensions`, turn on **Developer mode**, click **Load unpacked**, and select `%LOCALAPPDATA%\Programs\Lanepull\extension` (or the extracted release zip).
 
 ## Contributing & support
 
-Bug reports, edge-case URLs, and focused pull requests are always welcome — see [CONTRIBUTING.md](CONTRIBUTING.md).
+See [ARCHITECTURE.md](ARCHITECTURE.md) for a quick map of the codebase and [CONTRIBUTING.md](CONTRIBUTING.md) for local setup. Look for [`good first issue`](https://github.com/lanepull/lanepull/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) if you want a small, well-scoped starting point.
 
-If Lanepull happens to save you time, leaving a **Star** makes it easier for others to stumble across it. Optional sponsorships via [GitHub Sponsors](https://github.com/sponsors/aisyalfawwaz) go toward an official Windows code-signing certificate and browser store listings, though a thoughtful issue report helps just as much.
+If Lanepull is useful to you, starring the repo helps others find it. Optional sponsorships via [GitHub Sponsors](https://github.com/sponsors/aisyalfawwaz) help cover code-signing and browser store fees.
 
-Released under the [MIT License](LICENSE).
+MIT License — see [LICENSE](LICENSE).
