@@ -11,7 +11,7 @@
 [![Idle RAM](https://img.shields.io/badge/Idle%20RAM-~0.54%20MB%20tray%20%7C%20~0.62%20MB%20open-10B981?style=flat-square)](#footprint--measurements)
 [![License: MIT](https://img.shields.io/badge/License-MIT-64748B?style=flat-square)](LICENSE)
 
-[Website](https://aisyalfawwaz.github.io/lanepull/) · [Releases](https://github.com/aisyalfawwaz/lanepull/releases) · [Install](#install) · [Browser Extension](#browser-extension) · [Measurements](#footprint--measurements) · [Known Trade-offs](#known-trade-offs)
+[Website](https://lanepull.github.io/) · [Releases](https://github.com/lanepull/lanepull/releases) · [Install](#install) · [Browser Extension](#browser-extension) · [Measurements](#footprint--measurements) · [Known Trade-offs](#known-trade-offs)
 
 </div>
 
@@ -79,7 +79,7 @@ Being upfront about what Lanepull *doesn't* have yet:
 
 ### Option 1 — Download a prebuilt release
 
-Grab `lanepull.exe` and `lanepull-extension.zip` from [GitHub Releases](https://github.com/aisyalfawwaz/lanepull/releases/latest), verify against `SHA256SUMS.txt`, and run `lanepull.exe` directly (portable) or place it anywhere you like.
+Grab `lanepull.exe` and `lanepull-extension.zip` from [GitHub Releases](https://github.com/lanepull/lanepull/releases/latest), verify against `SHA256SUMS.txt`, and run `lanepull.exe` directly (portable) or place it anywhere you like.
 
 ### Option 2 — Build & install from source (Windows 10/11, no admin required)
 

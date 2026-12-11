@@ -5,12 +5,12 @@ const isLocalHost =
   window.location.hostname === '127.0.0.1' || window.location.hostname === 'localhost';
 
 const CONFIG = {
-  githubUrl: 'https://github.com/aisyalfawwaz/lanepull',
+  githubUrl: 'https://github.com/lanepull/lanepull',
   sponsorUrl: 'https://github.com/sponsors/aisyalfawwaz',
   // Serves local binary on localhost and GitHub Releases binary when deployed to GitHub Pages
   downloadUrl: isLocalHost
     ? './downloads/lanepull.exe'
-    : 'https://github.com/aisyalfawwaz/lanepull/releases/latest/download/lanepull.exe',
+    : 'https://github.com/lanepull/lanepull/releases/latest/download/lanepull.exe',
 };
 
 // ============================================================================
