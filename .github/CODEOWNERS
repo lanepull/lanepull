@@ -1,0 +1,10 @@
+# Default maintainers for Lanepull
+# Co-maintainers are very welcome — see CONTRIBUTING.md and GitHub Discussions :)
+
+*                                 @aisyalfawwaz
+/crates/lanepull-core/            @aisyalfawwaz
+/crates/lanepull-desktop/         @aisyalfawwaz
+/extensions/chromium/             @aisyalfawwaz
+/packaging/                       @aisyalfawwaz
+/web/                             @aisyalfawwaz
+/SECURITY.md                      @aisyalfawwaz

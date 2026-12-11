@@ -6,8 +6,9 @@ We use a lightweight two-branch model (`main` + `develop`) so contributors can s
 
 | Branch | Purpose | Accepts PRs from |
 |---|---|---|
-| `main` | Stable production code matching the latest tagged release (`v1.x.y`). Never force-pushed. | `release/v*` and `hotfix/*` only |
+| `main` | Stable production code matching the latest tagged release (`v1.x.y`). Protected against force-push & deletion. | `release/v*` and `hotfix/*` only |
 | `develop` | Active integration branch for upcoming features, fixes, and docs. | All contributor PRs (`feat/*`, `fix/*`, `docs/*`, `refactor/*`, `chore/*`) |
+| `release/v1.0` | Maintenance branch for `v1.0.x` patch releases without pulling unfinished `develop` changes. | `fix/*` / `hotfix/*` backports |
 | `gh-pages` | Static site mirror for project Pages (the primary website is published on `lanepull/lanepull.github.io`). | Maintainer deployment only |
 
 ## Short-lived branch naming

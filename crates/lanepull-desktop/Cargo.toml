@@ -12,11 +12,11 @@ name = "lanepull"
 path = "src/main.rs"
 
 [dependencies]
-lanepull-core = { path = "../lanepull-core", default-features = false }
-axum = { version = "0.7", default-features = false, features = ["http1", "tokio"] }
-tokio = { version = "1", default-features = false, features = ["rt-multi-thread", "net", "sync", "time"] }
-url = "2"
-windows-sys = { version = "0.59", features = [
+lanepull-core.workspace = true
+axum = { workspace = true, features = ["http1", "tokio"] }
+tokio = { workspace = true, features = ["rt-multi-thread", "net", "sync", "time"] }
+url.workspace = true
+windows-sys = { workspace = true, features = [
     "Win32_Foundation",
     "Win32_Graphics_Dwm",
     "Win32_Graphics_Gdi",
@@ -34,3 +34,6 @@ windows-sys = { version = "0.59", features = [
     "Win32_UI_Shell_Common",
     "Win32_UI_WindowsAndMessaging",
 ] }
+
+[lints]
+workspace = true
