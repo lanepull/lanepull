@@ -1213,6 +1213,7 @@ pub fn show_settings_dialog(
     const ID_PROXY_URL: u16 = 109;
     const ID_TRAY_CHK: u16 = 115;
     const ID_CONFIRM_CHK: u16 = 116;
+    const ID_CLIP_CHK: u16 = 117;
     const ID_RPC_EDIT: u16 = 110;
     const ID_COPY_RPC: u16 = 111;
     const ID_TOK_EDIT: u16 = 112;
@@ -1284,6 +1285,12 @@ pub fn show_settings_dialog(
         BS_AUTOCHECKBOX as u32 | WS_TABSTOP, 0, 16, 230, 516, 20, ID_CONFIRM_CHK, fr, dpi,
     );
     set_checked(h_confirm_chk, current.confirm_extension_downloads);
+
+    let h_clip_chk = add_ctrl(
+        hwnd, "BUTTON", "Detect download links in clipboard",
+        BS_AUTOCHECKBOX as u32 | WS_TABSTOP, 0, 282, 256, 250, 20, ID_CLIP_CHK, fr, dpi,
+    );
+    set_checked(h_clip_chk, current.clipboard_monitor);
 
     let h_proxy_chk = add_ctrl(
         hwnd, "BUTTON", "Enable HTTP / SOCKS5 Proxy",
@@ -1370,6 +1377,7 @@ pub fn show_settings_dialog(
             next.auto_remux_hls_with_ffmpeg = is_checked(h_hls);
             next.minimize_to_tray = is_checked(h_tray_chk);
             next.confirm_extension_downloads = is_checked(h_confirm_chk);
+            next.clipboard_monitor = is_checked(h_clip_chk);
             next.proxy.enabled = is_checked(h_proxy_chk);
             next.proxy.url = get_ctrl_text(h_proxy_url).trim().to_string();
             *out_c.lock().unwrap() = Some(next);

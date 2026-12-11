@@ -143,6 +143,50 @@ impl FileCategory {
     }
 }
 
+/// True for `http(s)` URLs whose path ends in a recognizable download extension
+/// (including HLS `.m3u8` playlists). Used by the optional clipboard-link prompt.
+pub fn is_recognized_download_url(raw: &str) -> bool {
+    let Ok(parsed) = url::Url::parse(raw.trim()) else {
+        return false;
+    };
+    if !matches!(parsed.scheme(), "http" | "https") {
+        return false;
+    }
+    let name = parsed.path().rsplit('/').next().unwrap_or("");
+    FileCategory::from_filename(name) != FileCategory::Other
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn recognized_download_urls_include_files_and_hls() {
+        for raw in [
+            "https://example.com/movie.mp4",
+            "http://example.com/live/stream.m3u8?token=1",
+            "https://example.com/files/archive.ZIP",
+        ] {
+            assert!(is_recognized_download_url(raw), "{}", raw);
+        }
+    }
+
+    #[test]
+    fn recognized_download_urls_reject_pages_and_other_schemes() {
+        for raw in [
+            "https://example.com/",
+            "https://example.com/article",
+            "https://example.com/download?id=movie.mp4",
+            "ftp://example.com/movie.mp4",
+            "file:///C:/movie.mp4",
+            "not a url",
+            "",
+        ] {
+            assert!(!is_recognized_download_url(raw), "{}", raw);
+        }
+    }
+}
+
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum SegmentStatus {

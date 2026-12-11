@@ -6,13 +6,16 @@ mod gdi;
 mod state;
 
 use dialogs::{
-    apply_dark_titlebar, copy_to_clipboard, show_add_download_dialog, show_confirm_capture_dialog,
-    show_refresh_url_dialog, show_settings_dialog, show_speed_limit_dialog, AddDialogResult,
+    apply_dark_titlebar, copy_to_clipboard, read_clipboard_http_url, show_add_download_dialog,
+    show_confirm_capture_dialog, show_refresh_url_dialog, show_settings_dialog,
+    show_speed_limit_dialog, AddDialogResult,
 };
 use lanepull_core::config::EngineConfig;
 use lanepull_core::db::Database;
 use lanepull_core::manager::DownloadManager;
-use lanepull_core::models::{CapturePrompt, DownloadStatus, UpdateDownloadRequest, WsEvent};
+use lanepull_core::models::{
+    is_recognized_download_url, CapturePrompt, DownloadStatus, UpdateDownloadRequest, WsEvent,
+};
 use lanepull_core::security::{apply_process_mitigations, trim_process_working_set};
 use lanepull_core::server::{build_router, AppState};
 use format::format_speed;
@@ -35,6 +38,9 @@ use windows_sys::Win32::Foundation::{
     WPARAM,
 };
 use windows_sys::Win32::Graphics::Gdi::*;
+use windows_sys::Win32::System::DataExchange::{
+    AddClipboardFormatListener, RemoveClipboardFormatListener,
+};
 use windows_sys::Win32::System::LibraryLoader::GetModuleHandleW;
 use windows_sys::Win32::System::SystemInformation::GetWindowsDirectoryW;
 use windows_sys::Win32::System::Threading::CreateMutexW;
@@ -91,6 +97,9 @@ struct AppHost {
     ui_msg_queue: Arc<Mutex<Vec<UiMessage>>>,
     window_alive: Arc<AtomicBool>,
     pending_prompts: VecDeque<CapturePrompt>,
+    clipboard_listening: bool,
+    clipboard_prompt_open: bool,
+    last_clipboard_url: Option<String>,
     modal_open: bool,
     last_hover_idx: Option<usize>,
     tracking_mouse: bool,
@@ -163,6 +172,42 @@ impl AppHost {
         self.syncing_search = false;
         self.position_search_edit(hwnd);
         self.invalidate(hwnd);
+    }
+
+    fn set_clipboard_listening(&mut self, hwnd: HWND, enabled: bool) {
+        if self.clipboard_listening == enabled {
+            return;
+        }
+        unsafe {
+            if enabled {
+                if AddClipboardFormatListener(hwnd) != 0 {
+                    self.clipboard_listening = true;
+                }
+            } else {
+                RemoveClipboardFormatListener(hwnd);
+                self.clipboard_listening = false;
+            }
+        }
+    }
+
+    fn sync_clipboard_listener(&mut self, hwnd: HWND) {
+        let enabled = self.state.settings.clipboard_monitor;
+        self.set_clipboard_listening(hwnd, enabled);
+    }
+
+    fn take_clipboard_download_url(&mut self, hwnd: HWND) -> Option<String> {
+        if !self.clipboard_listening || self.modal_open || self.clipboard_prompt_open {
+            return None;
+        }
+        let url = read_clipboard_http_url(hwnd)?;
+        if !is_recognized_download_url(&url) {
+            return None;
+        }
+        if self.last_clipboard_url.as_deref() == Some(url.as_str()) {
+            return None;
+        }
+        self.last_clipboard_url = Some(url.clone());
+        Some(url)
     }
 
     fn ensure_toast_timer(&mut self, hwnd: HWND) {
@@ -444,7 +489,12 @@ impl AppHost {
                 },
                 UiMessage::SettingsSaved(res) => match res {
                     Ok(s) => {
+                        let was_monitoring = self.state.settings.clipboard_monitor;
                         self.state.settings = s;
+                        if was_monitoring != self.state.settings.clipboard_monitor {
+                            self.last_clipboard_url = None;
+                        }
+                        self.sync_clipboard_listener(hwnd);
                         self.push_toast(
                             hwnd,
                             ToastLevel::Success,
@@ -808,6 +858,7 @@ fn dispatch_action(cell: &RefCell<AppHost>, hwnd: HWND, action: HitAction) {
             );
         }
         HitAction::CopyText(text, label) => {
+            cell.borrow_mut().last_clipboard_url = Some(text.trim().to_string());
             if copy_to_clipboard(hwnd, &text) {
                 cell.borrow_mut().push_toast(
                     hwnd,
@@ -817,6 +868,53 @@ fn dispatch_action(cell: &RefCell<AppHost>, hwnd: HWND, action: HitAction) {
                 );
             }
         }
+    }
+}
+
+const CLIPBOARD_URL_PREVIEW_LEN: usize = 140;
+
+fn clipboard_url_preview(url: &str) -> String {
+    let max_chars = CLIPBOARD_URL_PREVIEW_LEN - 3;
+    if url.chars().count() <= max_chars {
+        return url.to_string();
+    }
+    let mut preview: String = url.chars().take(max_chars).collect();
+    preview.push_str("...");
+    preview
+}
+
+fn offer_clipboard_download(cell: &RefCell<AppHost>, hwnd: HWND, url: &str) {
+    let hidden = {
+        let mut host = cell.borrow_mut();
+        if host.modal_open || host.clipboard_prompt_open {
+            return;
+        }
+        host.clipboard_prompt_open = true;
+        host.hidden_to_tray
+    };
+    let text = to_wide(&format!(
+        "Download link detected in your clipboard:\n{}\n\nOpen the Add Download dialog?",
+        clipboard_url_preview(url)
+    ));
+    let caption = to_wide("Lanepull — Clipboard Link");
+    let owner = if hidden { core::ptr::null_mut() } else { hwnd };
+    let answer = unsafe {
+        MessageBoxW(
+            owner,
+            text.as_ptr(),
+            caption.as_ptr(),
+            MB_YESNO | MB_ICONQUESTION | MB_SETFOREGROUND,
+        )
+    };
+    {
+        let mut host = cell.borrow_mut();
+        host.clipboard_prompt_open = false;
+        if answer == IDYES && host.hidden_to_tray {
+            host.restore_from_tray(hwnd);
+        }
+    }
+    if answer == IDYES {
+        run_add_dialog(cell, hwnd);
     }
 }
 
@@ -1703,6 +1801,16 @@ unsafe extern "system" fn main_wnd_proc(
             run_next_capture_prompt(cell, hwnd);
             0
         }
+        WM_CLIPBOARDUPDATE => {
+            let maybe_url = cell
+                .try_borrow_mut()
+                .ok()
+                .and_then(|mut host| host.take_clipboard_download_url(hwnd));
+            if let Some(url) = maybe_url {
+                offer_clipboard_download(cell, hwnd, &url);
+            }
+            0
+        }
         WM_SYSCOMMAND => {
             let min_to_tray = cell
                 .try_borrow()
@@ -1741,6 +1849,7 @@ unsafe extern "system" fn main_wnd_proc(
             if let Ok(mut host) = cell.try_borrow_mut() {
                 host.window_alive.store(false, Ordering::Release);
                 host.remove_tray_icon(hwnd);
+                host.set_clipboard_listening(hwnd, false);
             }
             PostQuitMessage(0);
             0
@@ -2071,6 +2180,9 @@ fn main() {
         ui_msg_queue,
         window_alive,
         pending_prompts: VecDeque::new(),
+        clipboard_listening: false,
+        clipboard_prompt_open: false,
+        last_clipboard_url: None,
         modal_open: false,
         last_hover_idx: None,
         tracking_mouse: false,
@@ -2094,6 +2206,7 @@ fn main() {
         let mut h = host_cell.borrow_mut();
         h.add_tray_icon(hwnd);
         h.position_search_edit(hwnd);
+        h.sync_clipboard_listener(hwnd);
     }
 
     unsafe {
@@ -2118,5 +2231,24 @@ fn main() {
         if !single_mutex.is_null() {
             CloseHandle(single_mutex);
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{clipboard_url_preview, CLIPBOARD_URL_PREVIEW_LEN};
+
+    #[test]
+    fn clipboard_url_preview_keeps_short_urls_unchanged() {
+        let url = "https://example.com/releases/lanepull-1.0.0.zip";
+        assert_eq!(clipboard_url_preview(url), url);
+    }
+
+    #[test]
+    fn clipboard_url_preview_truncates_long_signed_urls() {
+        let url = format!("https://cdn.example.com/{}?X-Amz-Signature=abc", "a".repeat(400));
+        let preview = clipboard_url_preview(&url);
+        assert_eq!(preview.chars().count(), CLIPBOARD_URL_PREVIEW_LEN);
+        assert!(url.starts_with(preview.strip_suffix("...").unwrap()));
     }
 }

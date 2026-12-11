@@ -41,6 +41,7 @@ pub struct AppSettings {
     pub verify_checksum_on_complete: bool,
     pub auto_remux_hls_with_ffmpeg: bool,
     pub proxy: ProxySettings,
+    #[serde(default)]
     pub clipboard_monitor: bool,
     pub show_notifications: bool,
     #[serde(default = "default_true")]
@@ -100,6 +101,27 @@ impl Default for AppSettings {
             minimize_to_tray: true,
             confirm_extension_downloads: true,
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn clipboard_monitor_is_opt_in() {
+        assert!(!AppSettings::default().clipboard_monitor);
+    }
+
+    #[test]
+    fn clipboard_monitor_defaults_false_when_missing_from_saved_settings() {
+        let mut saved = serde_json::to_value(AppSettings::default()).unwrap();
+        saved
+            .as_object_mut()
+            .unwrap()
+            .remove("clipboard_monitor");
+        let loaded: AppSettings = serde_json::from_value(saved).unwrap();
+        assert!(!loaded.clipboard_monitor);
     }
 }
 
