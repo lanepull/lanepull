@@ -4,6 +4,9 @@ All notable changes to Lanepull are documented here, following [Keep a Changelog
 
 ## [Unreleased]
 
+### Added
+- Opt-in event-driven clipboard URL detection setting (`AddClipboardFormatListener` / `WM_CLIPBOARDUPDATE`, zero polling) with tray-safe prompt and UTF-8 URL truncation ([#8](https://github.com/lanepull/lanepull/pull/8), thanks [@flaviomartil](https://github.com/flaviomartil)!).
+
 ### Changed
 - Reorganized repository into a unified Cargo workspace (`crates/lanepull-core`, `crates/lanepull-desktop`, `extensions/chromium`, `web`, `packaging/windows`, `packaging/winget`, `docs`, `assets/brand`).
 - Renamed internal core crate from `dmanager-engine` to `lanepull-core`.
