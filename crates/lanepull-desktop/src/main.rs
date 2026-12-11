@@ -858,6 +858,7 @@ fn dispatch_action(cell: &RefCell<AppHost>, hwnd: HWND, action: HitAction) {
             );
         }
         HitAction::CopyText(text, label) => {
+            cell.borrow_mut().last_clipboard_url = Some(text.trim().to_string());
             if copy_to_clipboard(hwnd, &text) {
                 cell.borrow_mut().push_toast(
                     hwnd,
@@ -870,28 +871,48 @@ fn dispatch_action(cell: &RefCell<AppHost>, hwnd: HWND, action: HitAction) {
     }
 }
 
+const CLIPBOARD_URL_PREVIEW_LEN: usize = 140;
+
+fn clipboard_url_preview(url: &str) -> String {
+    let max_chars = CLIPBOARD_URL_PREVIEW_LEN - 3;
+    if url.chars().count() <= max_chars {
+        return url.to_string();
+    }
+    let mut preview: String = url.chars().take(max_chars).collect();
+    preview.push_str("...");
+    preview
+}
+
 fn offer_clipboard_download(cell: &RefCell<AppHost>, hwnd: HWND, url: &str) {
-    {
+    let hidden = {
         let mut host = cell.borrow_mut();
         if host.modal_open || host.clipboard_prompt_open {
             return;
         }
         host.clipboard_prompt_open = true;
-    }
+        host.hidden_to_tray
+    };
     let text = to_wide(&format!(
         "Download link detected in your clipboard:\n{}\n\nOpen the Add Download dialog?",
-        url
+        clipboard_url_preview(url)
     ));
     let caption = to_wide("Lanepull — Clipboard Link");
+    let owner = if hidden { core::ptr::null_mut() } else { hwnd };
     let answer = unsafe {
         MessageBoxW(
-            hwnd,
+            owner,
             text.as_ptr(),
             caption.as_ptr(),
             MB_YESNO | MB_ICONQUESTION | MB_SETFOREGROUND,
         )
     };
-    cell.borrow_mut().clipboard_prompt_open = false;
+    {
+        let mut host = cell.borrow_mut();
+        host.clipboard_prompt_open = false;
+        if answer == IDYES && host.hidden_to_tray {
+            host.restore_from_tray(hwnd);
+        }
+    }
     if answer == IDYES {
         run_add_dialog(cell, hwnd);
     }
@@ -2210,5 +2231,24 @@ fn main() {
         if !single_mutex.is_null() {
             CloseHandle(single_mutex);
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{clipboard_url_preview, CLIPBOARD_URL_PREVIEW_LEN};
+
+    #[test]
+    fn clipboard_url_preview_keeps_short_urls_unchanged() {
+        let url = "https://example.com/releases/lanepull-1.0.0.zip";
+        assert_eq!(clipboard_url_preview(url), url);
+    }
+
+    #[test]
+    fn clipboard_url_preview_truncates_long_signed_urls() {
+        let url = format!("https://cdn.example.com/{}?X-Amz-Signature=abc", "a".repeat(400));
+        let preview = clipboard_url_preview(&url);
+        assert_eq!(preview.chars().count(), CLIPBOARD_URL_PREVIEW_LEN);
+        assert!(url.starts_with(preview.strip_suffix("...").unwrap()));
     }
 }
