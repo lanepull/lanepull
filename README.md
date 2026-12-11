@@ -81,10 +81,12 @@ packaging/                  Windows per-user installer & Winget manifests
 docs/                       Architecture & Git branching guides
 ```
 
-## Contributing & support
+## Contributing & maintainers welcome :)
 
-Pull requests target **`develop`** — see [docs/BRANCHING.md](docs/BRANCHING.md), [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), and [CONTRIBUTING.md](CONTRIBUTING.md). Look for [`good first issue`](https://github.com/lanepull/lanepull/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) if you want a well-scoped starting point.
+Pull requests target **`develop`** — see [docs/BRANCHING.md](docs/BRANCHING.md), [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), and [CONTRIBUTING.md](CONTRIBUTING.md). Look for [`good first issue`](https://github.com/lanepull/lanepull/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) if you want a small starting point.
 
-If Lanepull is useful to you, starring the repo helps others find it. Optional sponsorships via [GitHub Sponsors](https://github.com/sponsors/aisyalfawwaz) help cover code-signing and browser store fees.
+This project is very open: whether you want to fix a tiny bug, suggest an improvement, or even step in to share maintainer responsibilities, feel free to say hi in [Discussions](https://github.com/lanepull/lanepull/discussions) :)
+
+If Lanepull helps you out, starring the repo makes it easier for others to find. Optional sponsorships via [GitHub Sponsors](https://github.com/sponsors/aisyalfawwaz) help cover code-signing and browser store fees.
 
 MIT License — see [LICENSE](LICENSE).
