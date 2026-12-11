@@ -1,0 +1,14 @@
+# Created for microsoft/winget-pkgs
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.installer.1.6.0.schema.json
+
+PackageIdentifier: Lanepull.Lanepull
+PackageVersion: 1.1.0
+InstallerType: portable
+Commands:
+- lanepull
+Installers:
+- Architecture: x64
+  InstallerUrl: https://github.com/lanepull/lanepull/releases/download/v1.1.0/lanepull.exe
+  InstallerSha256: D7FCF3F19CC46B8229BA3DF479558E5BBEF1140D10D5D9C3CF04963324DAD80E
+ManifestType: installer
+ManifestVersion: 1.6.0

@@ -183,7 +183,7 @@ $regPath = "HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\Lanepull"
 New-Item -Path $regPath -Force | Out-Null
 $sizeKB = [int]([math]::Ceiling((Get-Item $destExe).Length / 1KB))
 Set-ItemProperty -Path $regPath -Name "DisplayName" -Value "Lanepull"
-Set-ItemProperty -Path $regPath -Name "DisplayVersion" -Value "1.0.0"
+Set-ItemProperty -Path $regPath -Name "DisplayVersion" -Value "1.1.0"
 Set-ItemProperty -Path $regPath -Name "Publisher" -Value "Lanepull"
 Set-ItemProperty -Path $regPath -Name "InstallLocation" -Value $installDir
 Set-ItemProperty -Path $regPath -Name "DisplayIcon" -Value $destIco

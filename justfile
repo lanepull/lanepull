@@ -30,7 +30,7 @@ lint-web:
 
 # Validate Winget manifests
 validate-winget:
-    winget validate --manifest packaging\winget\manifests\l\Lanepull\Lanepull\1.0.0
+    winget validate --manifest packaging\winget\manifests\l\Lanepull\Lanepull\1.1.0
 
 # Build optimized Windows executable (target/release/lanepull.exe)
 build-release:

@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Lanepull — Ultra-Light Download Manager",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Intercepts browser downloads with full session cookies & headers and captures HLS (.m3u8) / video streams directly in Lanepull.",
   "content_security_policy": {
     "extension_pages": "script-src 'self'; object-src 'none';"
