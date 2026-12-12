@@ -8,7 +8,7 @@ mod state;
 use dialogs::{
     apply_dark_titlebar, copy_to_clipboard, read_clipboard_http_url, show_add_download_dialog,
     show_confirm_capture_dialog, show_refresh_url_dialog, show_settings_dialog,
-    show_speed_limit_dialog, AddDialogResult,
+    show_shortcuts_dialog, show_speed_limit_dialog, AddDialogResult,
 };
 use lanepull_core::config::EngineConfig;
 use lanepull_core::db::Database;
@@ -53,7 +53,7 @@ use windows_sys::Win32::UI::HiDpi::{
 };
 use windows_sys::Win32::UI::Input::KeyboardAndMouse::{
     GetFocus, GetKeyState, SetFocus, TrackMouseEvent, TME_LEAVE, TRACKMOUSEEVENT, VK_CONTROL,
-    VK_DELETE, VK_DOWN, VK_ESCAPE, VK_MENU, VK_UP,
+    VK_DELETE, VK_DOWN, VK_ESCAPE, VK_F1, VK_MENU, VK_UP,
 };
 use windows_sys::Win32::UI::Shell::{
     ShellExecuteW, Shell_NotifyIconW, NIF_ICON, NIF_INFO, NIF_MESSAGE, NIF_TIP, NIIF_INFO,
@@ -1889,6 +1889,22 @@ fn try_handle_shortcut(cell: &RefCell<AppHost>, main_hwnd: HWND, msg: &MSG) -> b
     let vk = msg.wParam as u16;
     let ctrl = unsafe { (GetKeyState(VK_CONTROL as i32) as u16 & 0x8000) != 0 };
     let alt = unsafe { (GetKeyState(VK_MENU as i32) as u16 & 0x8000) != 0 };
+
+    if !ctrl && !alt && vk == VK_F1 {
+        if !is_repeat {
+            let (theme, dpi) = {
+                let mut host = cell.borrow_mut();
+                if host.modal_open {
+                    return true;
+                }
+                host.modal_open = true;
+                (host.state.theme, host.fonts.dpi)
+            };
+            show_shortcuts_dialog(main_hwnd, theme, dpi);
+            cell.borrow_mut().modal_open = false;
+        }
+        return true;
+    }
 
     if ctrl && !alt && !is_repeat && vk == b'N' as u16 {
         run_add_dialog(cell, main_hwnd);

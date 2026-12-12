@@ -739,6 +739,37 @@ fn combo_set_sel(ctrl: HWND, idx: i32) {
     }
 }
 
+/// Native keyboard shortcut reference.
+pub fn show_shortcuts_dialog(parent: HWND, theme: ThemeMode, dpi: i32) {
+    const ID_OK: u16 = 1;
+    let (hwnd, mut shell) =
+        create_modal_host(parent, "Keyboard Shortcuts — Lanepull", 380, 236, theme, dpi);
+    if hwnd.is_null() {
+        return;
+    }
+    let fr = shell.font_reg;
+    let fb = shell.font_bold;
+    let rows = [
+        ("F1", "Show keyboard shortcuts"),
+        ("Ctrl+N", "Add a download"),
+        ("Ctrl+F", "Focus search"),
+        ("Esc", "Clear search or close inspector"),
+        ("Up / Down", "Move download selection"),
+        ("Delete", "Remove selected download"),
+    ];
+    for (index, (key, action)) in rows.iter().enumerate() {
+        let y = 12 + index as i32 * 27;
+        add_ctrl(hwnd, "STATIC", key, 0, 0, 16, y, 92, 20, 200 + index as u16 * 2, fb, dpi);
+        add_ctrl(hwnd, "STATIC", action, 0, 0, 116, y, 248, 20, 201 + index as u16 * 2, fr, dpi);
+    }
+    let ok = add_btn(hwnd, "Close", 270, 190, 94, 30, ID_OK, fb, dpi);
+    shell.on_command = Box::new(|_, id, _| id == ID_OK);
+    unsafe {
+        SetFocus(ok);
+    }
+    run_modal_loop(parent, hwnd, shell);
+}
+
 /// 1. Native Add Download / Batch / HLS Inspector Dialog
 pub fn show_add_download_dialog(
     parent: HWND,
