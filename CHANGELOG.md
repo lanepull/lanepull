@@ -4,6 +4,9 @@ All notable changes to Lanepull are documented here, following [Keep a Changelog
 
 ## [Unreleased]
 
+### Added
+- Native Dark/Light keyboard shortcuts reference dialog opened via `F1` ([#9](https://github.com/lanepull/lanepull/pull/9), thanks [@amirplop](https://github.com/amirplop)!).
+
 ## [1.1.0] - 2026-12-11
 
 ### Added
